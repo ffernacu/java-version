@@ -6,8 +6,10 @@ import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.boot.CommandLineRunner;
 
+import java.util.Arrays;
 import java.util.List;
 import java.util.function.*;
+import java.util.stream.Collectors;
 
 
 @SpringBootApplication
@@ -26,11 +28,11 @@ public class Main implements CommandLineRunner{
     }
 
     private void functionApply2(Integer number){
-        List<Integer> integerList = List.of(number, number + 1, number + 2);
+        List<Integer> integerList = Arrays.asList(number, number + 1, number + 2);
         integerList.stream()
                 .map(addIntegerFunction)
-                .toList()
-                .forEach(e -> log.info("{}",e));
+                .collect(Collectors.toList())
+                .forEach(e -> log.info("{}", e));
     }
 
     Function<Integer, Integer> multipleIntegerFunction = number -> number * 10;
@@ -61,7 +63,7 @@ public class Main implements CommandLineRunner{
 
     private boolean predicate(Integer value){
         Predicate<Integer> validateValue = a -> {
-            var result = a > 10;
+            boolean result = a > 10;
             log.info("{}", result);
             return result;
         };
@@ -69,16 +71,16 @@ public class Main implements CommandLineRunner{
     }
 
     private List<Integer> predicateFilter(List<Integer> list){
-        var result = list.stream().filter(integer -> integer > 10).toList();
+        List<Integer> result = list.stream().filter(integer -> integer > 10).collect(Collectors.toList());
         log.info("{}", result);
         return result;
     }
 
     private boolean predicateFilter2(String value){
         Predicate<String> validStartLetter = argument -> argument.startsWith("a");
-        Predicate<String> validIsBlank = argument -> !argument.isBlank();
+        Predicate<String> validIsBlank = argument -> !argument.trim().isEmpty();
         Predicate<String> validEndLetter = argument -> argument.endsWith("n");
-        var result = validStartLetter.and(validIsBlank).and(validEndLetter).test(value);
+        boolean result = validStartLetter.and(validIsBlank).and(validEndLetter).test(value);
         log.info("{}", result);
         return result;
     }
@@ -96,7 +98,7 @@ public class Main implements CommandLineRunner{
 
     @Override
     public void run(String... args){
-        //bynaryOperator(1,2);
+        bynaryOperator(1,2);
         //predicateFilter2("adrian");
         //predicateFilter(List.of(1,10,11));
         //predicate(11);
