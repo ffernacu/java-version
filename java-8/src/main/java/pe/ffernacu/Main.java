@@ -98,7 +98,7 @@ public class Main implements CommandLineRunner{
 
     @Override
     public void run(String... args){
-        bynaryOperator(1,2);
+        //bynaryOperator(1,2);
         //predicateFilter2("adrian");
         //predicateFilter(List.of(1,10,11));
         //predicate(11);
