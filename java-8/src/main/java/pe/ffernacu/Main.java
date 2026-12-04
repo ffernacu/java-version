@@ -1,13 +1,13 @@
 package pe.ffernacu;
 
+import ch.qos.logback.core.util.StringUtil;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.boot.CommandLineRunner;
 
-import java.util.Arrays;
-import java.util.List;
+import java.util.*;
 import java.util.function.*;
 import java.util.stream.Collectors;
 
@@ -19,6 +19,22 @@ public class Main implements CommandLineRunner{
 
     public static void main(String[] args) {
         SpringApplication.run(Main.class, args);
+    }
+
+    @Override
+    public void run(String... args){
+        ofNullable_Filter_OrElse(new Model(3,"ACTIVE"));
+        //findFirst_orElseThrow(Arrays.asList("b", "a","c"));
+        //bynaryOperator(1,2);
+        //predicateFilter2("adrian");
+        //predicateFilter(List.of(1,10,11));
+        //predicate(11);
+        //consumerAccept2(List.of(new Model(1,null)));
+        //consumerAccept(123);
+        //biFunctionApply(5,6);
+        //functionApply(10);
+        //functionApply2(1);
+        //functionAndThenApply(10);
     }
 
     Function<Integer, Integer> addIntegerFunction = number -> number + 1;
@@ -96,18 +112,30 @@ public class Main implements CommandLineRunner{
         log.info("{}", cal.apply(a,b));
     }
 
-    @Override
-    public void run(String... args){
-        //bynaryOperator(1,2);
-        //predicateFilter2("adrian");
-        //predicateFilter(List.of(1,10,11));
-        //predicate(11);
-        //consumerAccept2(List.of(new Model(1,null)));
-        //consumerAccept(123);
-        //biFunctionApply(5,6);
-        //functionApply(10);
-        //functionApply2(1);
-        //functionAndThenApply(10);
+
+    public void findFirst_orElseThrow(List<String> values){
+        String result =  values.stream()
+                .filter(Objects::nonNull)
+                .filter(p -> p.startsWith("d") )
+                .findFirst()
+                //orElseThrow devuelve el valor encontrado caso contrario devuelve la excepcion
+                .orElseThrow(() -> new IllegalArgumentException("No se encuentra valor"));
+        log.info("valor: {}",result);
     }
 
+    public void ofNullable_IfPresent(String value){
+        Optional.ofNullable(value) //corta el proceso y retorna Optional.Empty()
+                .ifPresent(a -> log.info("valor: {}", a));
+    }
+
+    public void ofNullable_Filter_OrElse(Model model) {
+        Model result = Optional.ofNullable(model)
+                .filter(val -> "ACTIVE".equals(val.getName()))
+                .orElse(buscarModel());
+        log.info("{}", result);
+    }
+
+    public Model buscarModel(){
+        return new Model(2, "ACTIVE");
+    }
 }

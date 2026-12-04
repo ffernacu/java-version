@@ -8,9 +8,10 @@ import pe.ffernacu.sealed.usecase.ValidarPagoUseCase;
 
 public class Main
 {
+
     public static void main(String[] args)
     {
-        procesarPago();
+        //procesarPago_SealedInterface();
         //validarPago();
     }
 
@@ -18,16 +19,15 @@ public class Main
      * @procesarPagoUseCase solo permite intanciar las clases PagoProcesado o PagoNoProcesado
      * cualquier otra clase lanza error de compilacion
      */
-    private static void procesarPago() {
+    private static void procesarPago_SealedInterface() {
         PagoUseCase pagoProcesado = new PagoUseCase(new PagoProcesado());
         pagoProcesado.procesarPago(50.0);
         PagoUseCase pagoNoProcesado = new PagoUseCase(new PagoNoProcesado());
         pagoNoProcesado.procesarPago(50.0);
     }
 
-    private static void validarPago(){
+    private static void validarPago_SealedClass(){
         ValidarPagoUseCase validarPagoUseCase = new ValidarPagoUseCase();
         validarPagoUseCase.validarPago(00.0);
     }
-
 }
